@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <script>
+      // Kiểm tra xem đã đăng nhập chưa, chưa thì đá văng ra login
+      if (sessionStorage.getItem("is_logged_in") !== "true") {
+        window.location.href = "login.html";
+      }
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mua Vật Tư</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header>Mua Vật Tư</header>
+
+      <div class="main-content">
+        <div class="card">
+          <h3 class="card-title">Phiếu Mua</h3>
+          <form id="formPurchase" class="form-grid">
+            <div>
+              <label>Ngày nhập phiếu</label>
+              <input type="date" id="purchaseDate" required />
+              <label>Nhà cung cấp</label>
+              <input
+                type="search"
+                id="supplierName"
+                list="clientList"
+                required
+              />
+              <datalist id="clientList"></datalist>
+              <label>Phân loại</label>
+              <select id="purchaseCategory">
+                <option value="Xưởng">Cho Xưởng</option>
+                <option value="Văn phòng">Cho VP</option>
+                <option value="Cá nhân">Cá nhân</option>
+              </select>
+              <label>Ghi chú</label><input type="text" id="purchaseNote" />
+            </div>
+            <div style="background: white; padding: 0; border: none">
+              <label style="font-size: 1rem; color: var(--navy)"
+                >Danh sách vật tư</label
+              >
+              <div id="purchaseItemsContainer"></div>
+              <!-- Render từ JS -->
+              <button type="button" class="btn-add" onclick="addPurchaseRow()">
+                + Thêm VT
+              </button>
+            </div>
+            <div
+              style="
+                grid-column: 1 / -1;
+                display: flex;
+                justify-content: center;
+                margin-top: 10px;
+              "
+            >
+              <button type="submit" class="btn-submit">Lưu</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Thanh Menu -->
+      <div class="bottom-nav">
+        <a href="index.html" class="nav-item active"
+          ><span>🚧</span>Mua Vật Tư</a
+        >
+        <a href="dat-xe.html" class="nav-item"><span>🛵</span> Đặt Xe</a>
+        <a href="tong-ket.html" class="nav-item"><span>💥</span> Báo Cáo</a>
+        <img src="logo.jpg" alt="logo thương hiệu" class="nav-logo" />
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

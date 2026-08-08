@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng Nhập</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+  </head>
+  <body>
+    <div
+      class="app-container"
+      style="
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div
+        class="card"
+        style="width: 90%; max-width: 400px; padding: 40px 20px"
+      >
+        <div style="position: relative; margin-bottom: 30px">
+          <h3
+            class="card-title"
+            style="text-align: center; border: none; margin: 0"
+          >
+            🔐 ĐĂNG NHẬP
+          </h3>
+          <img
+            src="logo.jpg"
+            alt="logo thương hiệu"
+            class="nav-logo"
+            style="
+              position: absolute;
+              right: 0;
+              top: 50%;
+              transform: translateY(-50%);
+              margin: 0;
+            "
+          />
+        </div>
+        <form id="loginForm">
+          <label>Mật khẩu</label>
+          <input
+            type="password"
+            id="pwd"
+            required
+            placeholder="Enter..."
+            style="text-align: center; font-size: 1.2rem; letter-spacing: 5px"
+          />
+          <button type="submit" class="btn-submit" style="margin-top: 20px">
+            Đăng Nhập
+          </button>
+          <p
+            id="errorMsg"
+            style="
+              color: var(--burgundy);
+              text-align: center;
+              display: none;
+              font-weight: bold;
+              margin-top: 15px;
+            "
+          >
+            ❌ Sai mật khẩu!
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Đây là mã Hex (SHA-256) của mật khẩu.
+      // Hiện tại mật khẩu là : triet12345
+      const VALID_HEX =
+        "e82f37dfd5f797d839f9d87f6256c690119ca82d319a0314e2dbfebfedd9df82";
+
+      // Hàm băm mật khẩu thành chuỗi Hex để giấu
+      async function hashPassword(password) {
+        const msgBuffer = new TextEncoder().encode(password);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const inputPwd = document.getElementById("pwd").value;
+          const inputHex = await hashPassword(inputPwd);
+
+          // So sánh Hex nhập vào với Hex lưu sẵn
+          if (inputHex === VALID_HEX) {
+            // Lưu trạng thái đã đăng nhập vào phiên duyệt web
+            sessionStorage.setItem("is_logged_in", "true");
+            window.location.href = "index.html"; // Chuyển vào trang Mua Vật Tư
+          } else {
+            document.getElementById("errorMsg").style.display = "block";
+            document.getElementById("pwd").value = "";
+          }
+        });
+    </script>
+  </body>
+</html>

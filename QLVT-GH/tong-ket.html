@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <script>
+      // Kiểm tra xem đã đăng nhập chưa, chưa thì đá văng ra login
+      if (sessionStorage.getItem("is_logged_in") !== "true") {
+        window.location.href = "login.html";
+      }
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Báo Cáo</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header>Báo Cáo Tổng Hợp</header>
+
+      <div class="main-content">
+        <div class="card">
+          <h3 class="card-title">Bộ Lọc</h3>
+          <div class="filter-group-pc">
+            <div style="flex: 1">
+              <label>Từ ngày</label
+              ><input
+                type="date"
+                id="startDate"
+                style="margin-bottom: 0"
+                onchange="loadReportData()"
+              />
+            </div>
+            <div style="flex: 1">
+              <label>Đến ngày</label
+              ><input
+                type="date"
+                id="endDate"
+                style="margin-bottom: 0"
+                onchange="loadReportData()"
+              />
+            </div>
+            <div style="flex: 1.5">
+              <label>Danh mục</label>
+              <select
+                id="reportType"
+                onchange="
+                  toggleCourierFilter();
+                  loadReportData();
+                "
+                style="margin-bottom: 0"
+              >
+                <option value="purchases">Mua vật tư</option>
+                <option value="deliveries">Phiếu giao hàng</option>
+              </select>
+            </div>
+            <div
+              style="flex: 1"
+              id="courierFilterContainer"
+              style="display: none"
+            >
+              <label>Hãng xe</label>
+              <select
+                id="filterCourier"
+                style="margin-bottom: 0"
+                onchange="loadReportData()"
+              >
+                <option value="All">-- Tất cả --</option>
+                <option value="Ahamove">Ahamove</option>
+                <option value="Lalamove">Lalamove</option>
+                <option value="Grab">Grab</option>
+                <option value="XanhSM">Xanh SM</option>
+              </select>
+            </div>
+            <!-- THÊM ĐOẠN NÀY DÀNH RIÊNG CHO MUA VẬT TƯ -->
+            <div
+              style="flex: 1"
+              id="categoryFilterContainer"
+              style="display: none"
+            >
+              <label>Phân loại VT</label>
+              <select
+                id="filterCategory"
+                style="margin-bottom: 0"
+                onchange="loadReportData()"
+              >
+                <option value="All">-- Tất cả --</option>
+                <option value="Xưởng">Xưởng</option>
+                <option value="Văn phòng">Văn phòng</option>
+                <option value="Cá nhân">Cá nhân</option>
+              </select>
+            </div>
+          </div>
+          <div class="action-bar" style="margin-top: 20px">
+            <button class="btn-excel" onclick="exportToExcel()">
+              📊 Xuất Excel
+            </button>
+            <button class="btn-print" onclick="window.print()">
+              🖨️ Xuất PDF / In
+            </button>
+          </div>
+        </div>
+
+        <div id="alertBox" class="alert-box"></div>
+
+        <div class="card" style="padding: 0">
+          <h3
+            class="card-title"
+            style="padding: 15px; margin: 0; border: none"
+            id="reportTitle"
+          >
+            BẢNG CHI TIẾT
+          </h3>
+          <div class="table-container">
+            <table id="dataTable"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh Menu -->
+      <div class="bottom-nav">
+        <a href="index.html" class="nav-item"><span>🚧</span>Mua Vật Tư</a>
+        <a href="dat-xe.html" class="nav-item"><span>🛵</span> Đặt Xe</a>
+        <a href="tong-ket.html" class="nav-item active"
+          ><span>💥</span> Báo Cáo</a
+        >
+        <img src="logo.jpg" alt="logo thương hiệu" class="nav-logo" />
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

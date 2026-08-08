@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <script>
+      // Kiểm tra xem đã đăng nhập chưa, chưa thì đá văng ra login
+      if (sessionStorage.getItem("is_logged_in") !== "true") {
+        window.location.href = "login.html";
+      }
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đặt Xe</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header>Quản Lý Đặt Xe</header>
+
+      <div class="main-content">
+        <div class="card">
+          <h3 class="card-title">Chi tiết đặt xe</h3>
+          <form id="formDelivery" class="form-grid">
+            <div>
+              <label>Ngày đặt xe</label>
+              <input type="date" id="deliveryDate" required />
+              <label>Hãng xe</label>
+              <select id="courier">
+                <option value="Ahamove">Ahamove</option>
+                <option value="Grab">Grab</option>
+                <option value="Lalamove">Lalamove</option>
+                <option value="XanhSM">Xanh SM</option>
+              </select>
+              <label>Điểm lấy hàng</label
+              ><input
+                type="text"
+                id="fromLocation"
+                list="clientList"
+                required
+              />
+              <datalist id="clientList"></datalist>
+              <label>Điểm giao N</label
+              ><input type="text" id="clientName" list="clientList" required />
+              <input
+                type="text"
+                id="toLocation"
+                placeholder="Địa chỉ giao auto..."
+                required
+              />
+              <div style="display: flex; gap: 10px">
+                <div style="flex: 1">
+                  <label>Người lh N</label
+                  ><input type="text" id="contactName" />
+                </div>
+                <div style="flex: 1">
+                  <label>Số phone N</label
+                  ><input type="text" id="contactPhone" />
+                </div>
+              </div>
+            </div>
+            <div>
+              <label>Điểm giao 2(Nếu có)</label
+              ><input type="text" id="clientName2" list="clientList" />
+              <input
+                type="text"
+                id="toLocation2"
+                placeholder="Địa chỉ giao 2 auto..."
+              />
+              <div
+                style="
+                  grid-column: 1 / -1;
+                  display: grid;
+                  grid-template-columns: 1fr 1fr 1fr;
+                  gap: 15px;
+                  background: #f9fafb;
+                  padding: 15px;
+                  border-radius: 8px;
+                  border: 1px solid var(--border);
+                  margin-bottom: 15px;
+                "
+              >
+                <div>
+                  <label>Giờ đặt</label
+                  ><input
+                    type="time"
+                    id="bookingTime"
+                    required
+                    style="margin-bottom: 0"
+                  />
+                </div>
+                <div>
+                  <label>Loại xe</label
+                  ><select id="vehicleType" required style="margin-bottom: 0">
+                    <option value="Bike">Bike</option>
+                    <option value="VAN">VAN</option>
+                    <option value="Tải">Tải</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Số kiện</label
+                  ><input
+                    type="number"
+                    id="packageCount"
+                    required
+                    style="margin-bottom: 0"
+                    min="1"
+                  />
+                </div>
+              </div>
+              <label>phí TỔNG (VNĐ)</label
+              ><input type="number" id="deliveryAmount" required />
+            </div>
+            <div
+              style="
+                grid-column: 1 / -1;
+                display: flex;
+                justify-content: center;
+                margin-top: 10px;
+              "
+            >
+              <button type="submit" class="btn-red btn-submit">Lưu</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Thanh Menu -->
+      <div class="bottom-nav">
+        <a href="index.html" class="nav-item"><span>🚧</span>Mua Vật Tư</a>
+        <a href="dat-xe.html" class="nav-item active"><span>🛵</span> Đặt Xe</a>
+        <a href="tong-ket.html" class="nav-item"><span>💥</span> Báo Cáo</a>
+        <img src="logo.jpg" alt="logo thương hiệu" class="nav-logo" />
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
